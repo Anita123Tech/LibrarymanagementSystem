@@ -1,973 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Library Management System</title>
+    <meta name="description" content="LiteraHUB - A complete digital library management system for students, teachers, and administrators. Manage books, track issues, and access resources seamlessly.">
+    <title>LiteraHUB - Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <style>
-        /* General Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f4f4;
-            overflow-x: hidden;
-        }
-
-        /* Top Contact Bar */
-        #top {
-            background: linear-gradient(135deg, #2c7ad6 0%, #1b5fa0 100%);
-            padding: 12px 20px;
-            color: white;
-            text-align: left;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .top-left {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .top-right {
-            display: flex;
-            gap: 10px;
-        }
-
-        #top a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            transition: all 0.3s ease;
-        }
-
-        #top a:hover {
-            opacity: 0.8;
-            transform: scale(1.1);
-        }
-
-        .top-right a {
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-
-        .top-right a:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-3px);
-        }
-
-        /* Header / Menu Bar */
-        #menu {
-            background-color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 30px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        #logo img {
-            height: 50px;
-            transition: transform 0.3s ease;
-        }
-
-        #logo img:hover {
-            transform: scale(1.05);
-        }
-
-        /* Hamburger Menu */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-        }
-
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #2c7ad6;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        #menu1 ul {
-            list-style: none;
-            display: flex;
-            gap: 15px;
-        }
-
-        #menu1 ul a {
-            color: #2c7ad6;
-            text-decoration: none;
-            font-size: 16px;
-        }
-
-        #menu1 li {
-            background: white;
-            padding: 10px 20px;
-            color: #2c7ad6;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        #menu1 li:hover {
-            background: linear-gradient(135deg, #2c7ad6 0%, #1b5fa0 100%);
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(44, 122, 214, 0.3);
-        }
-
-        /* Hero Section */
-        #slider {
-            width: 100%;
-            min-height: 80vh;
-            background-size: cover;
-            background-position: center;
-            animation: changeBackground 15s infinite ease-in-out;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        #slider::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        @keyframes changeBackground {
-            0% {
-                background-image: url("litera.jpg");
-            }
-
-            33% {
-                background-image: url("img.jpg");
-            }
-
-            66% {
-                background-image: url("new img.jpg");
-            }
-
-            100% {
-                background-image: url("litera.jpg");
-            }
-        }
-
-        .hero {
-            text-align: center;
-            padding: 40px 20px;
-            z-index: 1;
-            position: relative;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            color: white;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-            animation: fadeInDown 1s ease;
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-            color: #ecf0f5;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
-            animation: fadeInUp 1s ease;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .cta {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn,
-        .btn-outline {
-            padding: 15px 35px;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, #2c7ad6 0%, #1b5fa0 100%);
-            color: white;
-            box-shadow: 0 5px 20px rgba(44, 122, 214, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(44, 122, 214, 0.6);
-        }
-
-        .btn-outline {
-            background-color: white;
-            color: #2c7ad6;
-            border: 3px solid white;
-        }
-
-        .btn-outline:hover {
-            background: linear-gradient(135deg, #2c7ad6 0%, #1b5fa0 100%);
-            color: white;
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
-        }
-
-        /* About Us Section */
-        #about {
-            background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
-            padding: 80px 20px;
-        }
-
-        .about-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-content {
-            animation: fadeInLeft 1s ease;
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .about-title {
-            font-size: 42px;
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-
-        .about-title span {
-            background: linear-gradient(135deg, #2c7ad6 0%, #3aa8e8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .about-divider {
-            width: 100px;
-            height: 5px;
-            background: linear-gradient(to right, #2c7ad6, #3aa8e8);
-            margin-bottom: 25px;
-            border-radius: 10px;
-        }
-
-        .about-text {
-            font-size: 17px;
-            line-height: 1.8;
-            color: #555;
-            margin-bottom: 30px;
-        }
-
-        .about-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .feature {
-            background: white;
-            padding: 25px 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .feature:hover {
-            transform: translateY(-10px);
-            border-color: #2c7ad6;
-            box-shadow: 0 10px 30px rgba(44, 122, 214, 0.2);
-        }
-
-        .feature i {
-            font-size: 35px;
-            color: #2c7ad6;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-
-        .feature:hover i {
-            transform: scale(1.2);
-        }
-
-        .feature h3 {
-            color: #2c3e50;
-            margin-bottom: 8px;
-            font-size: 18px;
-        }
-
-        .feature p {
-            color: #777;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .about-media {
-            animation: fadeInRight 1s ease;
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .about-video {
-            width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease;
-        }
-
-        .about-video:hover {
-            transform: scale(1.02);
-        }
-
-        /* Our Library Section */
-        .our-library {
-            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
-            padding: 80px 20px;
-        }
-
-        .library-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 42px;
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-
-        .section-header h2 span {
-            background: linear-gradient(135deg, #2c7ad6 0%, #3aa8e8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .section-divider {
-            width: 100px;
-            height: 5px;
-            background: linear-gradient(to right, #2c7ad6, #3aa8e8);
-            margin: 0 auto 25px;
-            border-radius: 10px;
-        }
-
-        .section-subtitle {
-            color: #777;
-            font-size: 18px;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.8;
-        }
-
-        .library-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        .library-card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.4s ease;
-            border: 2px solid transparent;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        .library-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 15px 40px rgba(44, 122, 214, 0.2);
-            border-color: #2c7ad6;
-        }
-
-        .card-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 25px;
-            background: linear-gradient(135deg, #2c7ad6, #3aa8e8);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 35px;
-            transition: all 0.3s ease;
-        }
-
-        .library-card:hover .card-icon {
-            transform: rotateY(360deg);
-        }
-
-        .library-card h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-size: 22px;
-        }
-
-        .library-card p {
-            color: #777;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        .library-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            background: linear-gradient(135deg, #2c7ad6 0%, #1b5fa0 100%);
-            padding: 50px 30px;
-            border-radius: 20px;
-            margin-top: 40px;
-            box-shadow: 0 10px 30px rgba(44, 122, 214, 0.3);
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 20px;
-            color: white;
-        }
-
-        .stat-number {
-            font-size: 48px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            font-size: 16px;
-            opacity: 0.95;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Enhanced Footer */
-        #down {
-            background: linear-gradient(135deg, #1b5fa0 0%, #2c7ad6 100%);
-            color: white;
-            padding: 60px 20px 30px;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .footer-section h3 {
-            font-size: 22px;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-section h3::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 50px;
-            height: 3px;
-            background: white;
-            border-radius: 3px;
-        }
-
-        .footer-section p,
-        .footer-section a {
-            color: rgba(255, 255, 255, 0.9);
-            text-decoration: none;
-            line-height: 2;
-            transition: all 0.3s ease;
-            display: block;
-        }
-
-        .footer-section a:hover {
-            color: white;
-            padding-left: 10px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            width: 45px;
-            height: 45px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            transition: all 0.3s ease;
-            padding: 0;
-        }
-
-        .social-links a:hover {
-            background: white;
-            color: #2c7ad6;
-            transform: translateY(-5px);
-            padding: 0;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .contact-item i {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: 30px;
-        }
-
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 14px;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
-
-            #menu1 {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: white;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s ease;
-            }
-
-            #menu1.active {
-                max-height: 300px;
-            }
-
-            #menu1 ul {
-                flex-direction: column;
-                padding: 20px;
-            }
-
-            #menu1 li {
-                width: 100%;
-                text-align: center;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .about-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .about-title {
-                font-size: 32px;
-            }
-
-            .section-header h2 {
-                font-size: 32px;
-            }
-
-            .library-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stat-number {
-                font-size: 36px;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .footer-section h3::after {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-            .social-links {
-                justify-content: center;
-            }
-
-            .contact-item {
-                justify-content: center;
-            }
-
-            .top-left {
-                font-size: 12px;
-            }
-
-            #top {
-                padding: 10px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-
-            .hero p {
-                font-size: 0.9rem;
-            }
-
-            .btn,
-            .btn-outline {
-                padding: 12px 25px;
-                font-size: 0.9rem;
-            }
-
-            .library-stats {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
-
 <body>
-    <div id="background">
-        <!-- Top Contact Bar -->
-        <div id="top">
-            <div class="top-left">
-                <a href="mailto:ainee6588@gmail.com" class="fa fa-envelope">
-                    ainee6588@gmail.com
-                </a>
-                <a href="tel:+910730" class="fa fa-phone">
-                    +91-0730
-                </a>
-            </div>
-            <div class="top-right">
-                <a href="https://facebook.com/yourprofile" target="_blank" class="fa fa-facebook"></a>
-                <a href="https://instagram.com/yourprofile" target="_blank" class="fa fa-instagram"></a>
-                <a href="https://twitter.com/yourprofile" target="_blank" class="fa fa-twitter"></a>
-            </div>
-        </div>
 
-        <!-- Header Menu -->
-        <div id="menu">
-            <div id="logo">
-                <img src="images/logo.PNG" alt="Library Logo">
-            </div>
+<div id="loader"><div class="spinner"></div></div>
+<script defer>window.addEventListener('load',function(){document.getElementById('loader').classList.add('hidden')})</script>
 
-            <div class="menu-toggle" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <div id="menu1">
-                <ul>
-                    <a href="Index.html">
-                        <li class="fa fa-home"> Home</li>
-                    </a>
-                    <a href="Admin.html">
-                        <li class="fa fa-user"> Admin Login</li>
-                    </a>
-                    <a href="Student.php">
-                        <li class="fa fa-graduation-cap"> Student Login</li>
-                    </a>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Hero Section -->
-        <div id="slider">
-            <main class="hero-wrapper">
-                <section class="hero">
-                    <h1>Welcome to Library</h1>
-                    <p>"Read well. Lead well. Live well."</p>
-                    <div class="cta">
-                        <a href="Admin.html" class="btn">Admin Login</a>
-                        <a href="Student.php" class="btn-outline">Student Login</a>
-                    </div>
-                </section>
-            </main>
-        </div>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="about-container">
-                <div class="about-content">
-                    <h2 class="about-title">About <span>Us</span></h2>
-                    <div class="about-divider"></div>
-                    <p class="about-text">
-                        Welcome to LiteraHUB — your digital library solution! Our system helps you manage books,
-                        members, and records efficiently. Whether you're a student, librarian, or administrator,
-                        LiteraHUB provides an easy-to-use platform to keep everything organized and accessible
-                        anytime, anywhere.
-                    </p>
-                    <div class="about-features">
-                        <div class="feature">
-                            <i class="fa fa-book"></i>
-                            <h3>Extensive Collection</h3>
-                            <p>Thousands of books at your fingertips</p>
-                        </div>
-                        <div class="feature">
-                            <i class="fa fa-users"></i>
-                            <h3>User Friendly</h3>
-                            <p>Simple interface for all users</p>
-                        </div>
-                        <div class="feature">
-                            <i class="fa fa-clock-o"></i>
-                            <h3>24/7 Access</h3>
-                            <p>Available whenever you need it</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-media">
-                    <video src="VDO.mp4" autoplay loop muted class="about-video"></video>
-                </div>
-            </div>
-        </section>
-
-        <!-- Our Library Section -->
-        <section id="our-library" class="our-library">
-            <div class="library-container">
-                <div class="section-header">
-                    <h2>OUR <span>LIBRARY</span></h2>
-                    <div class="section-divider"></div>
-                    <p class="section-subtitle">Discover the amazing resources we offer</p>
-                </div>
-
-                <div class="library-features">
-                    <div class="library-card">
-                        <div class="card-icon">
-                            <i class="fa fa-book"></i>
-                        </div>
-                        <h3>100,000+ Books</h3>
-                        <p>Extensive collection covering all genres and subjects</p>
-                    </div>
-
-                    <div class="library-card">
-                        <div class="card-icon">
-                            <i class="fa fa-laptop"></i>
-                        </div>
-                        <h3>Digital Resources</h3>
-                        <p>E-books, audiobooks, and online databases available</p>
-                    </div>
-
-                    <div class="library-card">
-                        <div class="card-icon">
-                            <i class="fa fa-users"></i>
-                        </div>
-                        <h3>Study Spaces</h3>
-                        <p>Comfortable areas for individual and group study</p>
-                    </div>
-
-                    <div class="library-card">
-                        <div class="card-icon">
-                            <i class="fa fa-calendar"></i>
-                        </div>
-                        <h3>Events & Workshops</h3>
-                        <p>Regular educational programs and author visits</p>
-                    </div>
-                </div>
-
-                <div class="library-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">100,000+</div>
-                        <div class="stat-label">Books</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">5,000+</div>
-                        <div class="stat-label">Digital Titles</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">100+</div>
-                        <div class="stat-label">Study Spaces</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">Monthly Events</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Enhanced Footer -->
-        <footer id="down">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>About LiteraHUB</h3>
-                    <p>Your trusted digital library management system providing seamless access to knowledge and resources.</p>
-                    <div class="social-links">
-                        <a href="https://facebook.com/yourprofile" target="_blank" class="fa fa-facebook"></a>
-                        <a href="https://instagram.com/yourprofile" target="_blank" class="fa fa-instagram"></a>
-                        <a href="https://twitter.com/yourprofile" target="_blank" class="fa fa-twitter"></a>
-                        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="fa fa-linkedin"></a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <a href="Index.html"><i class="fa fa-angle-right"></i> Home</a>
-                    <a href="Admin.html"><i class="fa fa-angle-right"></i> Admin Login</a>
-                    <a href="Student.php"><i class="fa fa-angle-right"></i> Student Login</a>
-                    <a href="#about"><i class="fa fa-angle-right"></i> About Us</a>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Contact Us</h3>
-                    <div class="contact-item">
-                        <i class="fa fa-map-marker"></i>
-                        <span>Kot Radha Kishen, Punjab</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fa fa-phone"></i>
-                        <a href="tel:+910730">+91-0730</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fa fa-envelope"></i>
-                        <a href="mailto:ainee6588@gmail.com">ainee6588@gmail.com</a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Opening Hours</h3>
-                    <p>Monday - Friday: 8:00 AM - 8:00 PM</p>
-                    <p>Saturday: 9:00 AM - 6:00 PM</p>
-                    <p>Sunday: 10:00 AM - 4:00 PM</p>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2024 LiteraHUB Library Management System. All Rights Reserved.</p>
-                <p>Developed with <i class="fa fa-heart" style="color: #ff6b6b;"></i> by Anita</p>
-            </div>
-        </footer>
+<div id="top">
+    <div class="top-left">
+        <a href="mailto:ainee6588@gmail.com"><i class="fa fa-envelope"></i> ainee6588@gmail.com</a>
+        <a href="tel:+910730"><i class="fa fa-phone"></i> +91-0730</a>
     </div>
+    <div class="top-right">
+        <a href="#"><i class="fa fa-facebook"></i></a>
+        <a href="#"><i class="fa fa-instagram"></i></a>
+        <a href="#"><i class="fa fa-twitter"></i></a>
+    </div>
+</div>
 
-    <script>
-        function toggleMenu() {
-            const menu = document.getElementById('menu1');
-            menu.classList.toggle('active');
-        }
+<div id="menu">
+    <div id="logo"><img src="images/library-logo-n.png" alt="LiteraHUB" width="140" height="40"></div>
+    <div class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    <div id="menu1"><ul>
+        <a href="Index.html"><li class="current"><i class="fa fa-home"></i> Home</li></a>
+        <a href="Admin.php"><li><i class="fa fa-user-circle"></i> Admin</li></a>
+        <a href="Student.php"><li><i class="fa fa-graduation-cap"></i> Student</li></a>
+    </ul></div>
+</div>
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const menu = document.getElementById('menu1');
-            const toggle = document.querySelector('.menu-toggle');
-            const menuContainer = document.getElementById('menu');
-            
-            if (!menuContainer.contains(event.target)) {
-                menu.classList.remove('active');
-            }
-        });
-    </script>
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-wrap">
+        <span class="hero-tag"><i class="fa fa-book"></i> Welcome to LiteraHUB</span>
+        <h1>Read well.<br>Lead well. <span>Live well.</span></h1>
+        <p>A complete library management solution for students, teachers, and administrators.</p>
+        <div class="hero-btns">
+            <a href="Admin.php" class="btn-primary"><i class="fa fa-user-circle"></i> Admin Login</a>
+            <a href="Student.php" class="btn-outline"><i class="fa fa-graduation-cap"></i> Student Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt" id="about">
+    <div class="container">
+        <div class="sec-header">
+            <h2>About <span>Us</span></h2>
+            <div class="sec-divider"></div>
+            <p>Discover what makes LiteraHUB the preferred library management solution</p>
+        </div>
+        <p class="about-desc">Welcome to LiteraHUB — your digital library solution! Our system helps you manage books, members, and records efficiently. Whether you're a student, librarian, or administrator, LiteraHUB provides an easy-to-use platform to keep everything organized and accessible anytime, anywhere.</p>
+        <div class="afeat-grid">
+            <div class="afeat">
+                <i class="fa fa-book"></i>
+                <h4>Extensive Collection</h4>
+                <p>Thousands of books across all genres</p>
+            </div>
+            <div class="afeat">
+                <i class="fa fa-users"></i>
+                <h4>User Friendly</h4>
+                <p>Simple and intuitive interface</p>
+            </div>
+            <div class="afeat">
+                <i class="fa fa-clock-o"></i>
+                <h4>24/7 Access</h4>
+                <p>Available anytime, anywhere</p>
+            </div>
+            <div class="afeat">
+                <i class="fa fa-shield"></i>
+                <h4>Secure System</h4>
+                <p>Your data is always protected</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt" id="library">
+    <div class="container">
+        <div class="sec-header">
+            <h2>Our <span>Library</span></h2>
+            <div class="sec-divider"></div>
+            <p>Discover the amazing resources and facilities we offer</p>
+        </div>
+        <div class="feat-grid">
+            <div class="fcard">
+                <div class="fcard-icon"><i class="fa fa-book"></i></div>
+                <h3>100,000+ Books</h3>
+                <p>Extensive collection covering all genres, subjects, and academic disciplines.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon"><i class="fa fa-laptop"></i></div>
+                <h3>Digital Resources</h3>
+                <p>E-books, audiobooks, research papers, and online databases available 24/7.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon"><i class="fa fa-users"></i></div>
+                <h3>Study Spaces</h3>
+                <p>Comfortable quiet zones and collaborative areas for individual and group study.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon"><i class="fa fa-calendar"></i></div>
+                <h3>Events & Workshops</h3>
+                <p>Regular educational programs, author visits, and literary workshops.</p>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-num">100K+</div>
+                <div class="stat-lbl">Books</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">5K+</div>
+                <div class="stat-lbl">Digital Titles</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100+</div>
+                <div class="stat-lbl">Study Spaces</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">50+</div>
+                <div class="stat-lbl">Monthly Events</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="footer">
+    <div class="container">
+        <div class="f-top">
+            <div class="f-brand">
+                <img src="images/library-logo-n.png" alt="LiteraHUB" class="f-logo" loading="lazy" width="140" height="36">
+                <p>Your trusted digital library management system providing seamless access to knowledge and resources for students, teachers, and administrators since 2024.</p>
+                <div class="f-social">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="f-col">
+                <h3>Quick Links</h3>
+                <a href="Index.html">Home</a>
+                <a href="Admin.php">Admin Login</a>
+                <a href="Student.php">Student Login</a>
+                <a href="#about">About Us</a>
+                <a href="#library">Our Library</a>
+            </div>
+            <div class="f-col">
+                <h3>Hours</h3>
+                <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
+                <p>Saturday: 9:00 AM - 6:00 PM</p>
+                <p>Sunday: 10:00 AM - 4:00 PM</p>
+            </div>
+            <div class="f-col">
+                <h3>Contact</h3>
+                <p><i class="fa fa-map-marker"></i> Kot Radha Kishen, Punjab</p>
+                <p><i class="fa fa-phone"></i> +91-0730</p>
+                <p><i class="fa fa-envelope"></i> ainee6588@gmail.com</p>
+            </div>
+        </div>
+        <div class="f-bottom">
+            <p>&copy; 2024 LiteraHUB. All Rights Reserved.</p>
+            <div class="f-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa fa-arrow-up"></i>
+</button>
+
+<script defer>
+function toggleMenu(){document.getElementById('menu1').classList.toggle('active')}
+document.addEventListener('click',function(e){
+    var m=document.getElementById('menu1'),c=document.getElementById('menu');
+    if(!c.contains(e.target))m.classList.remove('active')
+});
+window.addEventListener('scroll',function(){
+    document.getElementById('scrollTop').classList.toggle('show',window.scrollY>400)
+});
+</script>
 </body>
-
 </html>

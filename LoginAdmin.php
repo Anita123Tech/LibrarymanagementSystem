@@ -1,33 +1,50 @@
 <?php
 session_start();
 
-// Database connection
-$conn = mysqli_connect("localhost", "root", "", "test");
+include("db.php");
 
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
+$db = new db();
+$db->setconnection();
+$conn = $db->connection;
+
+// Check if form is submitted
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    die("Invalid Request");
 }
 
-$username = $_POST['username'];
+$email = trim($_POST['username']);
 $password = $_POST['password'];
 
-// Query
-$sql = "SELECT * FROM admins WHERE username = ?";
-$stmt = mysqli_prepare($conn, $sql);
-mysqli_stmt_bind_param($stmt, "s", $username);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
+// Login using EMAIL
+$sql = "SELECT * FROM admins WHERE email = ?";
+$stmt = $conn->prepare($sql);
+$stmt->execute([$email]);
+$row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if ($row = mysqli_fetch_assoc($result)) {
+if ($row) {
+
     if (password_verify($password, $row['password'])) {
-        $_SESSION['admin'] = $row['username'];
-        echo "<script>alert('Login Successful'); window.location.href='admin_service_dashboard.php';</script>";
-    } else {
-        echo "<script>alert('Invalid Email or Password'); window.history.back();</script>";
-    }
-} else {
-    echo "<script>alert('Invalid Email or Password'); window.history.back();</script>";
-}
 
-mysqli_close($conn);
+        $_SESSION['admin'] = $row['username'];
+
+        echo "<script>
+                alert('Login Successful');
+                window.location.href='admin_service_dashboard.php';
+              </script>";
+
+    } else {
+
+        echo "<script>
+                alert('Invalid Email or Password');
+                window.history.back();
+              </script>";
+    }
+
+} else {
+
+    echo "<script>
+            alert('Invalid Email or Password');
+            window.history.back();
+          </script>";
+}
 ?>

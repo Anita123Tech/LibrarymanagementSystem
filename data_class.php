@@ -23,8 +23,6 @@ class data extends db {
 
 
     function __construct() {
-        // echo " constructor ";
-        echo "</br></br>";
     }
 
 
@@ -35,7 +33,7 @@ class data extends db {
         $this->type=$type;
 
 
-         $q="INSERT INTO userdata(id, name, email, pass,type)VALUES('','$name','$email','$pasword','$type')";
+         $q="INSERT INTO userdata(name, email, pass, type)VALUES('$name','$email','$pasword','$type')";
 
         if($this->connection->exec($q)) {
             header("Location:admin_service_dashboard.php?msg=New Add done");
@@ -51,17 +49,17 @@ class data extends db {
     function userLogin($t1, $t2) {
         $q="SELECT * FROM userdata where email='$t1' and pass='$t2'";
         $recordSet=$this->connection->query($q);
-        $result=$recordSet->rowCount();
-        if ($result > 0) {
+        $rows=$recordSet->fetchAll();
+        if (count($rows) > 0) {
 
-            foreach($recordSet->fetchAll() as $row) {
+            foreach($rows as $row) {
                 $logid=$row['id'];
                 header("location: otheruser_dashboard.php?userlogid=$logid");
             }
         }
 
         else {
-            header("location: index.php?msg=Invalid Credentials");
+            header("location: Student.php?msg=Invalid Credentials");
         }
 
     }
@@ -69,17 +67,17 @@ class data extends db {
     function adminLogin($t1, $t2) {
     $q = "SELECT * FROM admins WHERE email='$t1' AND pass='$t2'";
     $recordSet = $this->connection->query($q);
-    $result = $recordSet->rowCount();
+    $rows = $recordSet->fetchAll();
 
-    if ($result > 0) {
-        foreach ($recordSet->fetchAll() as $row) {
+    if (count($rows) > 0) {
+        foreach ($rows as $row) {
             $logid = $row['id'];
             header("Location: admin_service_dashboard.php?logid=$logid");
-            exit();  // ✅ stop execution after redirect
+            exit();
         }
     } else {
-        header("Location: index.php?msg=Invalid Credentials");
-        exit();  // ✅ always use exit after header
+        header("Location: Index.html?msg=Invalid Credentials");
+        exit();
     }
 }
 
@@ -88,7 +86,7 @@ class data extends db {
 
 
     function addbook($bookpic, $bookname, $bookdetail, $bookaudor, $bookpub, $branch, $bookprice, $bookquantity) {
-        $this->$bookpic=$bookpic;
+        $this->bookpic=$bookpic;
         $this->bookname=$bookname;
         $this->bookdetail=$bookdetail;
         $this->bookaudor=$bookaudor;
@@ -97,7 +95,7 @@ class data extends db {
         $this->bookprice=$bookprice;
         $this->bookquantity=$bookquantity;
 
-       $q="INSERT INTO book (id,bookpic,bookname, bookdetail, bookaudor, bookpub, branch, bookprice,bookquantity,bookava,bookrent)VALUES('','$bookpic', '$bookname', '$bookdetail', '$bookaudor', '$bookpub', '$branch', '$bookprice', '$bookquantity','$bookquantity',0)";
+       $q="INSERT INTO book (bookpic,bookname, bookdetail, bookaudor, bookpub, branch, bookprice,bookquantity,bookava,bookrent)VALUES('$bookpic', '$bookname', '$bookdetail', '$bookaudor', '$bookpub', '$branch', '$bookprice', '$bookquantity','$bookquantity',0)";
 
         if($this->connection->exec($q)) {
             header("Location:admin_service_dashboard.php?msg=done");
@@ -220,7 +218,7 @@ class data extends db {
         }
 
 
-        $q="INSERT INTO requestbook (id,userid,bookid,username,usertype,bookname,issuedays)VALUES('','$userid', '$bookid', '$username', '$usertype', '$bookname', '$days')";
+        $q="INSERT INTO requestbook (userid,bookid,username,usertype,bookname,issuedays)VALUES('$userid', '$bookid', '$username', '$usertype', '$bookname', '$days')";
 
         if($this->connection->exec($q)) {
             header("Location:otheruser_dashboard.php?userlogid=$userid");
@@ -315,23 +313,16 @@ class data extends db {
 
       // issue issuebookapprove
       function issuebookapprove($book,$userselect,$days,$getdate,$returnDate,$redid){
-        $this->$book= $book;
-        $this->$userselect=$userselect;
-        $this->$days=$days;
-        $this->$getdate=$getdate;
-        $this->$returnDate=$returnDate;
-
-
         $q="SELECT * FROM book where bookname='$book'";
         $recordSetss=$this->connection->query($q);
 
         $q="SELECT * FROM userdata where name='$userselect'";
         $recordSet=$this->connection->query($q);
-        $result=$recordSet->rowCount();
+        $rows=$recordSet->fetchAll();
 
-        if ($result > 0) {
+        if (count($rows) > 0) {
 
-            foreach($recordSet->fetchAll() as $row) {
+            foreach($rows as $row) {
                 $issueid=$row['id'];
                 $issuetype=$row['type'];
 
@@ -372,7 +363,7 @@ class data extends db {
         }
 
         else {
-            header("location: index.php?msg=Invalid Credentials");
+            header("location: Admin.php?msg=Invalid Credentials");
         }
 
 
@@ -380,23 +371,16 @@ class data extends db {
     
     // issue book
     function issuebook($book,$userselect,$days,$getdate,$returnDate){
-        $this->$book= $book;
-        $this->$userselect=$userselect;
-        $this->$days=$days;
-        $this->$getdate=$getdate;
-        $this->$returnDate=$returnDate;
-
-
         $q="SELECT * FROM book where bookname='$book'";
         $recordSetss=$this->connection->query($q);
 
         $q="SELECT * FROM userdata where name='$userselect'";
         $recordSet=$this->connection->query($q);
-        $result=$recordSet->rowCount();
+        $rows=$recordSet->fetchAll();
 
-        if ($result > 0) {
+        if (count($rows) > 0) {
 
-            foreach($recordSet->fetchAll() as $row) {
+            foreach($rows as $row) {
                 $issueid=$row['id'];
                 $issuetype=$row['type'];
 
@@ -432,7 +416,7 @@ class data extends db {
         }
 
         else {
-            header("location: index.php?msg=Invalid Credentials");
+            header("location: Admin.php?msg=Invalid Credentials");
         }
 
 

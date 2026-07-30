@@ -2,6 +2,6 @@
 session_start();
 session_unset();
 session_destroy();
-header("Location: Admin.html"); // back to login page
+header("Location: Admin.php"); // back to login page
 exit();
 ?>

@@ -16,7 +16,7 @@ if($login_email==null||$login_pasword==null){
         $pasdmsg="Pasword Empty";
     }
 
-    header("Location: index.php?ademailmsg=$emailmsg&adpasdmsg=$pasdmsg");
+    header("Location: Admin.php?ademailmsg=$emailmsg&adpasdmsg=$pasdmsg");
 }
 
 elseif($login_email!=null&&$login_pasword!=null){

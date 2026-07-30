@@ -3,8 +3,8 @@ session_start();
 
 include("data_class.php");
 
-$login_email=$_GET['login_email'];
-$login_pasword=$_GET['login_pasword'];
+$login_email=$_POST['login_email'];
+$login_pasword=$_POST['login_pasword'];
 
 
 if($login_email==null||$login_pasword==null){
@@ -18,7 +18,7 @@ if($login_email==null||$login_pasword==null){
         $pasdmsg="Pasword Empty";
     }
 
-    header("Location: Login.html?emailmsg=$emailmsg&pasdmsg=$pasdmsg");
+    header("Location: Student.php?emailmsg=$emailmsg&pasdmsg=$pasdmsg");
 }
 
 elseif($login_email!=null&&$login_pasword!=null){
